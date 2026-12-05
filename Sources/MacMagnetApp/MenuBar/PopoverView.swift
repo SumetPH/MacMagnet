@@ -1,3 +1,4 @@
+import AppKit
 import MacMagnetCore
 import SwiftUI
 
@@ -89,9 +90,16 @@ struct PopoverView: View {
 
     private var headerSection: some View {
         HStack(spacing: 10) {
-            Image(systemName: "macwindow.on.rectangle")
-                .font(.title2)
-                .foregroundStyle(.tint)
+            if let icon = NSApp.applicationIconImage {
+                Image(nsImage: icon)
+                    .resizable()
+                    .interpolation(.high)
+                    .frame(width: 32, height: 32)
+            } else {
+                Image(systemName: "macwindow.on.rectangle")
+                    .font(.title2)
+                    .foregroundStyle(.tint)
+            }
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("MacMagnet")
